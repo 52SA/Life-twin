@@ -1,0 +1,8 @@
+[
+  {"id":"digital","label":"ゲーム・アプリの都度課金","example":"ガチャ、追加アイテム、有料アプリの買い切り"},
+  {"id":"subscriptions","label":"サブスク・会員費","example":"動画・音楽、アプリ定額、利用の少ない会員サービス"},
+  {"id":"convenience","label":"手数料・便利さへの支出","example":"配達料、少額注文手数料、ATM手数料"},
+  {"id":"impulse","label":"予定外の買い物","example":"セールでの衝動買い、使い切れないまとめ買い"},
+  {"id":"littleExtras","label":"積み重なる少額支出","example":"つい追加する飲み物やおやつ、コンビニでの買い足し"},
+  {"id":"upgrades","label":"買い替え・追加オプション","example":"早めの端末買い替え、使っていない通信オプション"}
+]

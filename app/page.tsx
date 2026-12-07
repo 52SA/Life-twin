@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { SpendingPlan } from '../components/spending-plan';
 import { activeQuestions, estimate, metadata, type Answers } from '../domain/diagnosis';
 import { householdSchema, housingTypes, prefectures, type HouseholdProfile } from '../domain/household';
 
@@ -28,6 +29,10 @@ export default function Home() {
   const [loan, setLoan] = useState('');
   const [error, setError] = useState('');
   const [economic, setEconomic] = useState(false);
+  const [reviewAmounts, setReviewAmounts] = useState<Record<string, string>>({});
+  const [educationBalance, setEducationBalance] = useState('');
+  const [educationAllocation, setEducationAllocation] = useState(100);
+  const [educationLiving, setEducationLiving] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const visibleQuestions = profile ? activeQuestions(profile, answers) : [];
   const question = visibleQuestions[position];
@@ -51,7 +56,7 @@ export default function Home() {
     const monthlyLoan = number('loan');
     const parsed = householdSchema.safeParse({
       age: number('age'), prefecture: fields.get('prefecture'), grossMonthlyIncome: number('income'),
-      annualBonus: number('bonus'),
+      annualBonus: number('bonus'), monthlySavings: number('savings'),
       spouse: spouse ? { age: number('spouseAge'), annualGrossIncome: number('spouseIncome') } : undefined,
       children: Array.from({ length: children }, (_, index) => ({ age: number('child' + index) })),
       housing: { type: housing, monthlyPayment: number('housingPayment'), payoffAge: number('payoffAge') },
@@ -135,6 +140,7 @@ export default function Home() {
       <fieldset><legend>収入</legend><div className="fields">
         <NumberField name="income" label="本人の税引前月収" required />
         <NumberField name="bonus" label="本人の年間賞与" />
+        <NumberField name="savings" label="世帯の毎月の貯金額" />
         <div className="conditional" hidden={!spouse}><NumberField name="spouseIncome" label="配偶者の税引前年収" disabled={!spouse} /></div>
       </div></fieldset>
       <fieldset><legend>住まい・契約支出</legend><div className="fields">
@@ -169,7 +175,7 @@ export default function Home() {
         {firstUnanswered === -1 && <button className="secondary" onClick={() => setStage(3)}>診断結果へ</button>}
       </div>
     </section>}
-    {result && chartRows && chartData && <section className="results">
+    {result && profile && chartRows && chartData && <section className="results">
       <div className="summary"><p className="tag">消費行動タイプ</p><h2>{result.type}</h2>
         <p>推定月間支出</p><strong className="amount">{yen(result.monthly)}</strong>
         <p>月額の概算範囲 {yen(result.low)}〜{yen(result.high)}</p>
@@ -204,9 +210,13 @@ export default function Home() {
           </table>
         </details>
       </div>
+      <SpendingPlan profile={profile} reviewAmounts={reviewAmounts} setReviewAmounts={setReviewAmounts}
+        balance={educationBalance} setBalance={setEducationBalance}
+        allocation={educationAllocation} setAllocation={setEducationAllocation}
+        living={educationLiving} setLiving={setEducationLiving} />
       <div className="panel"><h2>推定根拠</h2>
         <p><strong>暫定データ</strong> · {metadata.sourceName} v{metadata.version}</p>
-        <p>公式統計の適用は今後のフェーズです。金額は入力した契約額と、行動補正・単価・買替周期などによる概算の合計です。</p>
+        <p>生活費推定と世帯比較には暫定値を使用しています。金額は入力した契約額と、行動補正・単価・買替周期などによる概算の合計です。</p>
         <p>任意の保険・その他ローンは、空欄の場合にサンプル値を使用します。入力した0円はそのまま反映します。概算範囲には推定方法別の仮の誤差幅を使用しています。</p>
       </div>
       <div className="actions"><button className="primary" onClick={() => setStage(1)}>基本情報を編集</button>

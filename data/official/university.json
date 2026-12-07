@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "public2024": {
+      "sourceName": "文部科学省「諸外国の教育統計」令和7年版 3.5.1",
+      "sourceUrl": "https://www.mext.go.jp/content/20250515-mxt_chousa01-000042476_01.pdf#page=70",
+      "surveyYear": 2024, "retrievedAt": "2026-12-07", "unit": "円",
+      "applicablePopulation": "日本の国立・公立大学学部",
+      "methodology": "国立は標準額、公立は全国平均（入学料は地域外）",
+      "status": "official", "version": "2025"
+    },
+    "private2025": {
+      "sourceName": "文部科学省「私立大学等の令和7年度入学者に係る学生納付金等調査」",
+      "sourceUrl": "https://www.mext.go.jp/a_menu/koutou/shinkou/07021403/1412031_00006.htm",
+      "surveyYear": 2025, "retrievedAt": "2026-12-07", "unit": "円",
+      "applicablePopulation": "日本の私立大学学部の令和7年度入学者",
+      "methodology": "授業料・入学料・施設設備費の全国平均",
+      "status": "official", "version": "2025"
+    }
+  },
+  "paths": [
+    {"id":"national","label":"国立（標準額）","sourceId":"public2024","admission":282000,"tuition":535800,"facilities":0},
+    {"id":"public","label":"公立（地域外の入学料）","sourceId":"public2024","admission":388561,"tuition":536340,"facilities":0},
+    {"id":"private","label":"私立（学部平均）","sourceId":"private2025","admission":240365,"tuition":968069,"facilities":172550}
+  ]
+}

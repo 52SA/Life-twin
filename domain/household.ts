@@ -12,6 +12,7 @@ export const householdSchema = z.object({
   prefecture: z.string().refine((value) => prefectures.includes(value)),
   grossMonthlyIncome: yen,
   annualBonus: yen.optional(),
+  monthlySavings: yen.optional(),
   spouse: z.object({ age: z.number().int().min(18).max(120), annualGrossIncome: yen.optional() }).optional(),
   children: z.array(z.object({ age: z.number().int().min(0).max(90) })).max(10),
   housing: z.object({
