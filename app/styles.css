@@ -63,3 +63,8 @@ th:first-child { text-align: left; }
 .education-paths article { background: #eef5f0; border-radius: 10px; padding: 10px 12px; }
 .education-paths h3 { margin: 0 0 6px; }
 .panel a { color: #0b5d4e; text-decoration: underline; overflow-wrap: anywhere; }
+
+.cash-flow > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #dbe5e0; }
+.cash-flow dd { color: #0b5d4e; text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+.cash-flow small { display: block; font-weight: 500; }
+.cash-flow + p { margin-top: 10px; }

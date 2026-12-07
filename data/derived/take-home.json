@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "sourceName": "国税庁・協会けんぽ・厚生労働省・日本年金機構・自治体の公表資料",
+    "sources": [
+      {"label":"国税庁：給与所得控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"},
+      {"label":"国税庁：基礎控除・所得税の計算","url":"https://www.nta.go.jp/publication/pamph/koho/kurashi/html/01_1.htm"},
+      {"label":"国税庁：所得税率","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"},
+      {"label":"協会けんぽ：2026年度の保険料率","url":"https://www.kyoukaikenpo.or.jp/lp/2026hokenryou/"},
+      {"label":"協会けんぽ：介護保険料率","url":"https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002/"},
+      {"label":"日本年金機構：厚生年金保険料","url":"https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html"},
+      {"label":"厚生労働省：2026年度の雇用保険料率","url":"https://www.mhlw.go.jp/content/001692566.pdf"},
+      {"label":"中野区：住民税の計算例","url":"https://www.city.tokyo-nakano.lg.jp/kurashi/zeikin/jyuminzei-kazei/jyuminzei-keisanrei.html"},
+      {"label":"横浜市：2027年度住民税の非課税基準例","url":"https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html"}
+    ],
+    "surveyYear": 2026, "retrievedAt": "2026-12-07", "unit": "円・比率",
+    "applicablePopulation": "65歳未満の日本の給与所得者を想定",
+    "methodology": "2026年の税率と年度料率を使った年間概算。料率を年額に適用し、2026年収入に対する2027年度住民税相当を計算する。",
+    "status": "derived", "version": "2026.1"
+  },
+  "salaryDeduction": [
+    {"upTo":2200000,"rate":0,"constant":740000},
+    {"upTo":3600000,"rate":0.30,"constant":80000},
+    {"upTo":6600000,"rate":0.20,"constant":440000},
+    {"upTo":8500000,"rate":0.10,"constant":1100000},
+    {"upTo":null,"rate":0,"constant":1950000}
+  ],
+  "basicDeduction": [
+    {"upTo":4890000,"amount":1040000}, {"upTo":6550000,"amount":670000},
+    {"upTo":23500000,"amount":620000}, {"upTo":24000000,"amount":480000},
+    {"upTo":24500000,"amount":320000}, {"upTo":25000000,"amount":160000}
+  ],
+  "incomeTax": [
+    {"upTo":1950000,"rate":0.05}, {"upTo":3300000,"rate":0.10},
+    {"upTo":6950000,"rate":0.20}, {"upTo":9000000,"rate":0.23},
+    {"upTo":18000000,"rate":0.33}, {"upTo":40000000,"rate":0.40},
+    {"upTo":null,"rate":0.45}
+  ],
+  "reconstructionTax": 0.021,
+  "localTax": {
+    "basicDeduction": [
+      {"upTo":24000000,"amount":430000}, {"upTo":24500000,"amount":290000},
+      {"upTo":25000000,"amount":150000}
+    ],
+    "rate":0.10, "fixed":5000, "exemptSalaryIncome":450000
+  },
+  "employeeInsurance": {
+    "health":0.0495, "care":0.0081, "childSupport":0.00115, "pension":0.0915,
+    "employment":0.005, "monthlyHealthCap":1390000, "monthlyPensionCap":650000,
+    "annualHealthBonusCap":5730000, "monthlyPensionBonusCap":1500000,
+    "assumedBonusPayments":2, "careStartAge":40, "modelEndAge":65
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { CashFlow } from '../components/cash-flow';
 import { SpendingPlan } from '../components/spending-plan';
 import { activeQuestions, estimate, metadata, type Answers } from '../domain/diagnosis';
 import { householdSchema, housingTypes, prefectures, type HouseholdProfile } from '../domain/household';
@@ -181,6 +182,7 @@ export default function Home() {
         <p>月額の概算範囲 {yen(result.low)}〜{yen(result.high)}</p>
         <p>推定年間支出 <strong>{yen(result.monthly * 12)}</strong></p>
       </div>
+      <CashFlow profile={profile} monthlyExpense={result.monthly} />
       <div className="panel"><h2>世帯との比較</h2>
         <label>比較条件<select value={economic ? 'income' : 'stage'} onChange={(event) => setEconomic(event.target.value === 'income')}>
           <option value="stage">同じ生活ステージ</option><option value="income">同程度の世帯年収</option>
